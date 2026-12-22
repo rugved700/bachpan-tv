@@ -1,0 +1,126 @@
+.scene-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080705;
+}
+
+.scene-viewport--2010s {
+  background: linear-gradient(180deg, #98936f 0%, #bcb58c 38%, #080705 100%);
+}
+
+.scene-viewport--1990s {
+  background: #1a140d;
+}
+
+/* Locked 16:9 stage so TV screen, doily, and remote hitboxes stay pixel-aligned
+   with the living-room background across every resolution. */
+.scene-stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* On narrower/portrait viewports, keep exact 16:9 and frame each era around
+   its TV + foreground remote, anchored to the bottom edge so the remote hand
+   never floats above a black bar. */
+@media (max-aspect-ratio: 16 / 10) {
+  .scene-stage--1990s {
+    left: 50%;
+    bottom: 0;
+    width: min(calc(100dvh * 16 / 9), 420vw);
+    height: calc(min(calc(100dvh * 16 / 9), 420vw) * 9 / 16);
+    transform: translateX(-49%);
+  }
+
+  .scene-stage--2010s {
+    left: 50%;
+    bottom: 0;
+    width: min(calc(100dvh * 16 / 9), 305vw);
+    height: calc(min(calc(100dvh * 16 / 9), 305vw) * 9 / 16);
+    transform: translateX(-47.2%);
+  }
+}
+
+/* Gently melt the top ceiling edge of the 2010s stage into the warm ceiling
+   backdrop on very tall portrait phones (e.g., 390x844, 360x800). */
+@media (max-aspect-ratio: 4 / 7) {
+  .scene-stage--2010s {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+  }
+}
+
+.room-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+  pointer-events: none;
+}
+
+.room-layer.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.room-bg-image,
+.room-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.room-bg-video {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.room-bg-video.is-ready {
+  opacity: 1;
+}
+
+.tv-doily-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  display: block;
+  object-fit: fill;
+}
+
+.tv-power-led {
+  position: absolute;
+  width: 0.42%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 7;
+  pointer-events: none;
+  background: #3e1410;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tv-power-led.is-off {
+  background: #a82018;
+  box-shadow: 0 0 6px rgba(255, 52, 40, 0.72), 0 0 12px rgba(255, 42, 30, 0.35);
+}
+
+.tv-power-led.is-on {
+  background: #4eff79;
+  box-shadow: 0 0 7px rgba(78, 255, 121, 0.9), 0 0 14px rgba(78, 255, 121, 0.45);
+}
+
+.tv-power-led--crt {
+  width: 0.5%;
+}

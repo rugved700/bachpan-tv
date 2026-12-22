@@ -1,0 +1,75 @@
+:root {
+  --font-display: 'VT323', 'Courier New', monospace;
+  --font-mono: 'Share Tech Mono', 'Courier New', ui-monospace, monospace;
+
+  --phosphor: #58ff7a;
+  --phosphor-bright: #9bffb0;
+  --phosphor-dim: #2e8f45;
+  --phosphor-glow: rgba(88, 255, 122, 0.45);
+  --terminal-bg: rgba(4, 14, 7, 0.92);
+  --terminal-border: rgba(88, 255, 122, 0.55);
+  --bezel-dark: #10110f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #070605;
+  color: var(--phosphor);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #070605;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.sr-file-input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

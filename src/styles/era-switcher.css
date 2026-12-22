@@ -1,0 +1,122 @@
+/* Small physical retro toggle switch in the top-left corner */
+.era-switcher {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(28, 30, 27, 0.92) 0%, rgba(12, 14, 12, 0.95) 100%);
+  border: 1px solid rgba(120, 140, 122, 0.42);
+  border-radius: 6px;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.era-led {
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: #58ff7a;
+  box-shadow: 0 0 7px rgba(88, 255, 122, 0.85);
+  flex-shrink: 0;
+}
+
+.era-led.is-90s {
+  background: #ffbf52;
+  box-shadow: 0 0 7px rgba(255, 191, 82, 0.85);
+}
+
+.era-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: rgba(3, 6, 4, 0.88);
+  border: 1px solid rgba(88, 255, 122, 0.25);
+  border-radius: 4px;
+  padding: 2px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+.era-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1b4d27 0%, #0e2d15 100%);
+  border: 1px solid rgba(88, 255, 122, 0.6);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(155, 255, 176, 0.25);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, background 0.26s ease;
+  pointer-events: none;
+}
+
+.era-thumb.is-right {
+  transform: translateX(100%);
+  background: linear-gradient(180deg, #5c3e16 0%, #3a260c 100%);
+  border-color: rgba(255, 196, 98, 0.65);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 224, 150, 0.25);
+}
+
+.era-option {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 5px 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: rgba(200, 220, 204, 0.55);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  min-width: 60px;
+}
+
+.era-option:hover {
+  color: rgba(235, 255, 238, 0.88);
+}
+
+.era-option.is-active {
+  color: #a6ffba;
+  text-shadow: 0 0 8px rgba(88, 255, 122, 0.5);
+}
+
+.era-option.is-active[data-era='1990s'] {
+  color: #ffe09e;
+  text-shadow: 0 0 8px rgba(255, 191, 82, 0.45);
+}
+
+.era-option:focus-visible {
+  outline: 2px solid var(--phosphor-bright);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  .era-switcher {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    padding: 5px;
+  }
+
+  .era-option {
+    padding: 6px 10px;
+    font-size: 16px;
+    min-width: 52px;
+  }
+}

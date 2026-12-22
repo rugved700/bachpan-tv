@@ -1,0 +1,540 @@
+.tv-screen {
+  position: absolute;
+  z-index: 4;
+  overflow: hidden;
+  background: #050505;
+  container-type: inline-size;
+  font-family: var(--font-mono);
+}
+
+/* 1990s CRT glass curvature */
+.tv-screen--crt {
+  border-radius: 5.5% / 7.5%;
+  box-shadow:
+    inset 0 18px 24px -8px rgba(0, 0, 0, 0.96),
+    inset 0 0 28px rgba(0, 0, 0, 0.92),
+    inset 0 0 8px rgba(0, 0, 0, 0.85);
+}
+
+/* 2010s Panasonic LCD flat frame */
+.tv-screen--lcd {
+  border-radius: 2px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.78);
+}
+
+.tv-screen--pic-retro .tv-media-layer {
+  filter: contrast(1.12) saturate(1.18) sepia(0.14);
+}
+
+.tv-screen--pic-warm .tv-media-layer {
+  filter: contrast(1.04) saturate(1.08) sepia(0.22) brightness(0.98);
+}
+
+.tv-media-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #040404;
+}
+
+.tv-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+/* Off state: realistic dark glass with subtle reflection */
+.tv-off-surface {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 32% 28%, rgba(255, 250, 232, 0.045) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(16, 17, 16, 0.92) 0%, rgba(5, 5, 5, 0.96) 60%, rgba(12, 12, 10, 0.94) 100%);
+}
+
+/* Subtle screen glass curvature sheen + scanlines */
+.tv-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tv-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  opacity: 0.42;
+}
+
+.tv-effects--crt .tv-scanlines {
+  opacity: 0.58;
+}
+
+.tv-glass-glare {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 45%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.tv-effects--crt .tv-glass-glare {
+  background:
+    radial-gradient(ellipse at 28% 24%, rgba(255, 248, 224, 0.11) 0%, transparent 46%),
+    radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.58) 100%);
+}
+
+/* Animated CRT static canvas */
+.tv-static-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  opacity: 0.86;
+}
+
+/* Power-on animations */
+.tv-power-anim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.tv-power-beam {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #f5fff7 0%, #8effa8 40%, #1d2e22 100%);
+  animation: crt-power-on 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tv-power-beam--lcd {
+  background: linear-gradient(180deg, #0b131d 0%, #1e324a 50%, #0b131d 100%);
+  animation: lcd-power-on 0.46s ease-out forwards;
+}
+
+.tv-power-collapse {
+  width: 100%;
+  height: 100%;
+  background: #effff2;
+  animation: crt-power-off 0.26s ease-in forwards;
+}
+
+@keyframes crt-power-on {
+  0% {
+    transform: scale(0.02, 0.015);
+    opacity: 0.9;
+  }
+  30% {
+    transform: scale(1, 0.025);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1, 1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 0.05;
+  }
+}
+
+@keyframes lcd-power-on {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes crt-power-off {
+  0% {
+    transform: scale(1, 1);
+    opacity: 0.85;
+  }
+  45% {
+    transform: scale(1, 0.02);
+    opacity: 1;
+  }
+  90% {
+    transform: scale(0.03, 0.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0, 0);
+    opacity: 0;
+  }
+}
+
+/* Loading / Tuning state */
+.tv-tuning-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0a0c0b;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.tv-tuning-badge {
+  position: relative;
+  z-index: 2;
+  padding: 2cqw 4cqw;
+  background: rgba(3, 14, 6, 0.84);
+  border: 1px solid var(--terminal-border);
+  color: var(--phosphor-bright);
+  font-family: var(--font-display);
+  font-size: clamp(12px, 6.2cqw, 26px);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 8px var(--phosphor-glow);
+}
+
+/* No signal screens */
+.tv-nosignal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  padding: 5cqw;
+  text-align: center;
+  overflow: hidden;
+}
+
+.tv-nosignal--lcd {
+  background:
+    radial-gradient(ellipse at center, #1442b8 0%, #0b2c85 68%, #061b54 100%);
+  color: #e6f0ff;
+}
+
+.tv-nosignal--crt {
+  background: #0e100f;
+  color: var(--phosphor-bright);
+  justify-content: flex-end;
+  padding: 20cqw 5cqw 7cqw;
+}
+
+.tv-nosignal-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 3.2cqw 5cqw;
+  max-width: 92%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(4, 12, 34, 0.52);
+  backdrop-filter: blur(1px);
+}
+
+.tv-nosignal--crt .tv-nosignal-card {
+  border-color: rgba(88, 255, 122, 0.55);
+  background: rgba(4, 14, 7, 0.78);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+}
+
+.tv-nosignal-ch {
+  font-family: var(--font-display);
+  font-size: clamp(11px, 5.4cqw, 24px);
+  letter-spacing: 0.1em;
+  color: #84ff9e;
+  text-shadow: 0 0 8px rgba(88, 255, 122, 0.5);
+}
+
+.tv-nosignal-title {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 4.1cqw, 18px);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.tv-nosignal-status {
+  margin-top: 0.6cqw;
+  padding: 0.6cqw 2.4cqw;
+  border: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-size: clamp(10px, 4.2cqw, 19px);
+  letter-spacing: 0.16em;
+  color: #ffe28a;
+  animation: signal-blink 1.9s steps(2, start) infinite;
+}
+
+.tv-nosignal--crt .tv-nosignal-status {
+  color: #ff9c7a;
+}
+
+.tv-nosignal-hint {
+  margin-top: 0.8cqw;
+  padding: 0.8cqw 2.2cqw;
+  border: 1px solid rgba(88, 255, 122, 0.52);
+  background: rgba(4, 22, 10, 0.75);
+  color: var(--phosphor-bright);
+  font-size: clamp(9px, 2.7cqw, 12px);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tv-nosignal-hint:hover {
+  background: rgba(24, 92, 42, 0.88);
+  border-color: var(--phosphor-bright);
+}
+
+.tv-nosignal-hint:focus-visible {
+  outline: 2px solid var(--phosphor-bright);
+  outline-offset: 2px;
+}
+
+@keyframes signal-blink {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0.45;
+  }
+}
+
+/* Fallback card if captureStream is unavailable in a browser */
+.tv-demo-fallback {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #18365c 0%, #091326 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  color: #fff3d1;
+  text-align: center;
+}
+
+/* On-Screen Display (OSD) */
+.tv-osd-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  padding: 3.5cqw 4.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tv-osd-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.tv-osd-chip {
+  padding: 0.9cqw 2.2cqw;
+  background: rgba(3, 14, 6, 0.78);
+  border: 1px solid rgba(88, 255, 122, 0.5);
+  color: var(--phosphor-bright);
+  font-family: var(--font-display);
+  font-size: clamp(11px, 4.6cqw, 22px);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(88, 255, 122, 0.6);
+  line-height: 1.05;
+  max-width: 78%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-osd-chip--right {
+  margin-left: auto;
+  text-align: right;
+  font-size: clamp(10px, 4cqw, 18px);
+}
+
+.tv-osd-chip--warn {
+  color: #ffdd7c;
+  border-color: rgba(255, 221, 124, 0.55);
+  text-shadow: 0 0 6px rgba(255, 200, 75, 0.45);
+}
+
+.tv-osd-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqw;
+}
+
+.tv-osd-volume {
+  width: 72%;
+  padding: 1.4cqw 2.4cqw;
+  background: rgba(3, 14, 6, 0.84);
+  border: 1px solid rgba(88, 255, 122, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  color: var(--phosphor-bright);
+  font-family: var(--font-display);
+  font-size: clamp(10px, 4cqw, 18px);
+  text-shadow: 0 0 6px rgba(88, 255, 122, 0.55);
+}
+
+.tv-osd-volume-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 0.4cqw;
+  height: 2.2cqw;
+  min-height: 6px;
+}
+
+.tv-osd-volume-bar {
+  background: rgba(88, 255, 122, 0.16);
+}
+
+.tv-osd-volume-bar.is-filled {
+  background: #6aff89;
+  box-shadow: 0 0 6px rgba(88, 255, 122, 0.65);
+}
+
+.tv-osd-info {
+  width: 100%;
+  padding: 2cqw 2.8cqw;
+  background: rgba(3, 14, 6, 0.88);
+  border: 1px solid rgba(88, 255, 122, 0.58);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+  color: var(--phosphor-bright);
+  font-size: clamp(9px, 3cqw, 13px);
+  text-shadow: 0 0 5px rgba(88, 255, 122, 0.35);
+}
+
+.tv-osd-info-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqw;
+  text-align: left;
+  min-width: 0;
+}
+
+.tv-osd-info-name {
+  font-family: var(--font-display);
+  font-size: clamp(11px, 4.4cqw, 20px);
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-osd-info-meta {
+  color: #8fffab;
+  letter-spacing: 0.06em;
+}
+
+.tv-osd-badges {
+  display: flex;
+  gap: 1.2cqw;
+  align-items: center;
+}
+
+/* Compact typography & spacing for small mobile TV screens (< 290px wide) */
+@container (max-width: 290px) {
+  .tv-nosignal {
+    gap: 1.5cqw;
+    padding: 3cqw;
+  }
+
+  .tv-nosignal--crt {
+    justify-content: flex-end;
+    padding: 20cqw 3cqw 4.5cqw;
+  }
+
+  .tv-nosignal-card {
+    gap: 1.2cqw;
+    padding: 2.6cqw 3.8cqw;
+    max-width: 94%;
+  }
+
+  .tv-nosignal-ch {
+    font-size: clamp(10px, 6.4cqw, 17px);
+  }
+
+  .tv-nosignal-title {
+    font-size: clamp(8.5px, 4.4cqw, 13px);
+  }
+
+  .tv-nosignal-status {
+    margin-top: 0.4cqw;
+    padding: 0.5cqw 2cqw;
+    font-size: clamp(9px, 4.6cqw, 13px);
+  }
+
+  .tv-nosignal-hint {
+    margin-top: 0.6cqw;
+    padding: 0.9cqw 2cqw;
+    font-size: clamp(7.5px, 3cqw, 10px);
+    letter-spacing: 0.05em;
+  }
+
+  .tv-tuning-badge {
+    padding: 1.8cqw 3.2cqw;
+    font-size: clamp(10px, 6.2cqw, 17px);
+  }
+
+  .tv-osd-layer {
+    padding: 2.6cqw 3.2cqw;
+  }
+
+  .tv-osd-chip {
+    padding: 0.8cqw 1.8cqw;
+    font-size: clamp(9px, 4.8cqw, 15px);
+  }
+
+  .tv-osd-chip--right {
+    font-size: clamp(8.5px, 4.2cqw, 13px);
+  }
+
+  .tv-osd-volume {
+    width: 82%;
+    padding: 1.2cqw 2cqw;
+    gap: 1.6cqw;
+    font-size: clamp(9px, 4.2cqw, 13px);
+  }
+
+  .tv-osd-info {
+    padding: 1.6cqw 2.2cqw;
+    font-size: clamp(7.5px, 3.2cqw, 10px);
+  }
+
+  .tv-osd-info-name {
+    font-size: clamp(9.5px, 4.6cqw, 14px);
+  }
+}
